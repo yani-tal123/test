@@ -1,0 +1,55 @@
+@property --yellow {
+  syntax: "<color>";
+  inherits: false;
+  initial-value: #E9BC3C;
+}
+
+@property --red {
+  syntax: "<color>";
+  inherits: false;
+  initial-value: #FF5F26;
+}
+
+@property --green {
+  syntax: "<color>";
+  inherits: false;
+  initial-value: #45C9A9;
+}
+
+@property --blue {
+  syntax: "<color>";
+  inherits: false;
+  initial-value: #99D0F7;
+}
+
+@property --purple {
+  syntax: "<color>";
+  inherits: false;
+  initial-value: #A779CC;
+}
+
+@property --grey {
+  syntax: "<color>";
+  inherits: false;
+  initial-value: #F5F5F5;
+}
+
+.yellow-bg {
+  background-color: var(--yellow);
+}
+
+.red-bg {
+  background-color: var(--red);
+}
+
+.green-bg {
+  background-color: var(--green);
+}
+
+.blue-bg {
+  background-color: var(--blue);
+}
+
+.purple-bg {
+  background-color: var(--purple);
+}
