@@ -3,6 +3,67 @@ import { creatureResults } from "./results.js";
 
 const resultBtn = document.querySelector("button");
 const section = document.querySelector("section");
+const questionNumber = document.getElementById("questionNumber");
+
+let questionArrayNumber = Number(questionNumber.textContent.slice(-3, -2)) - 1;
+console.log(questionArrayNumber)
+
+
+//ПЕРЕМЕШАТЬ ВАРИАНТЫ ОТВЕТА
+function shuffleArray() {
+  let array = [0, 1, 2, 3];
+  for (let i = array.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [array[i], array[j]] = [array[j], array[i]];
+  }
+  return array;
+}
+
+
+let newQuestion = {};
+newQuestion.heading = questions[questionArrayNumber].heading;
+let newOptions = [];
+const shuffledNumbers = shuffleArray();
+
+shuffledNumbers.forEach(number => {
+  newOptions.push(questions[questionArrayNumber].options[number]);
+});
+
+newQuestion.options = newOptions;
+
+let html = "";
+html += `
+  <div id="question">
+    <h1>${newQuestion.heading}</h1>
+    <div class="answers">
+  `
+
+newQuestion.options.forEach(option => {
+  html += `
+      <h3 data-id="${option.id}" class="${option.bgColor}-bg option"">${option.answer}</h3>
+    `
+});
+
+html += `
+    </div>
+  </div>
+  `
+
+section.innerHTML = html;
+
+/*
+
+const shuffledQuestions = displayShuffledQuestions();
+
+
+
+
+
+
+
+
+*/
+
 
 
 //ПОДСЧИТАТЬ РЕЗУЛЬТАТ
@@ -53,51 +114,9 @@ document.addEventListener('click', (element) => {
 });
 
 
-
-//ПЕРЕМЕШАТЬ ВАРИАНТЫ ОТВЕТА
-
-const shuffledQuestions = displayShuffledQuestions();
-
-section.innerHTML = html;
-
-function shuffleArray() {
-  let array = [0, 1, 2, 3];
-  for (let i = array.length - 1; i > 0; i--) {
-    const j = Math.floor(Math.random() * (i + 1));
-    [array[i], array[j]] = [array[j], array[i]];
-  }
-  return array;
-}
-
-function displayShuffledQuestions() {
-  let shuffledQuestions = [];
-
-  questions.forEach(question => {
-    const shuffleResult = shuffleQuestion(question);
-    shuffledQuestions.push(shuffleResult);
-  });
-
-  return shuffledQuestions;
-}
-
-function shuffleQuestion(question) {
-  let newObject = {};
-  newObject.heading = question.heading;
-  let newOptions = [];
-  const shuffledNumbers = shuffleArray();
-
-  shuffledNumbers.forEach(number => {
-    newOptions.push(question.options[number]);
-  });
-
-  newObject.options = newOptions;
-
-  return newObject;
-}
-
 //ПОКАЗАТЬ ВОПРОС
 
-//1. add counter (from 0 to 4) that will figure out which question to show
+//1. add counter (from 0 to 4) that will figure out which question to show + save to local storage
 //2. the counter shows corresponding element from shuffledQuestions
 //3. on click counter++ and checking whether it is larger than the array length/ if not - show again, if it is - show results
 /*

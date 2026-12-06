@@ -1,3 +1,4 @@
+#h0,
 h1,
 h2,
 h3,
@@ -24,4 +25,14 @@ h1 {
 h3 {
   font-weight: 500;
   font-size: 30px;
+}
+
+#h0 {
+  font-size: 200px;
+  line-height: 100px;
+}
+
+a {
+  color: inherit;
+  text-decoration: inherit;
 }
