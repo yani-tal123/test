@@ -79,10 +79,13 @@ section {
   }
 }
 
-button:hover {
-  background-color: black;
-  color: white;
-  cursor: pointer;
+
+@media (hover: hover) {
+  button:hover {
+    background-color: black;
+    color: white;
+    cursor: pointer;
+  }
 }
 
 .answers {
@@ -101,15 +104,19 @@ button:hover {
   padding: 30px;
 }
 
-.answers:hover>.option:not(:hover) {
-  background-color: white;
-  box-shadow: 0px 0px 0px 2px black inset;
-  box-shadow: inset 2px black;
+@media (hover: hover) {
+  .answers:hover>.option:not(:hover) {
+    background-color: white;
+    box-shadow: 0px 0px 0px 2px black inset;
+    box-shadow: inset 2px black;
+  }
+
+  .option:hover {
+    cursor: pointer;
+  }
 }
 
-.option:hover {
-  cursor: pointer;
-}
+
 
 #result-section {
   display: flex;
