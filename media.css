@@ -6,6 +6,10 @@
 }
 
 @media (max-width: 1099px) {
+  #question {
+    justify-content: start;
+  }
+
   #result-section {
     flex-direction: column;
     justify-content: space-between;
