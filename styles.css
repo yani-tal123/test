@@ -25,6 +25,7 @@ body {
   display: flex;
   flex-direction: row;
   justify-content: space-between;
+  width: calc(100% - 120px);
 }
 
 section {
@@ -83,6 +84,16 @@ button:hover {
   padding: 30px;
 }
 
+.answers:hover>.option:not(:hover) {
+  background-color: white;
+  box-shadow: 0px 0px 0px 2px black inset;
+  box-shadow: inset 2px black;
+}
+
+.option:hover {
+  cursor: pointer;
+}
+
 #result-section {
   display: flex;
   flex-direction: row;
@@ -100,6 +111,13 @@ button:hover {
 
 #texts-result {
   display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+
+#question {
+  display: flex;
+  height: 100%;
   flex-direction: column;
   justify-content: space-between;
 }

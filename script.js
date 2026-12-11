@@ -1,15 +1,26 @@
 import { questions } from "./questions.js";
 import { creatureResults } from "./results.js";
 
-const resultBtn = document.querySelector("button");
 const section = document.querySelector("section");
 const questionNumber = document.getElementById("questionNumber");
 
-let questionArrayNumber = Number(questionNumber.textContent.slice(-3, -2)) - 1;
-console.log(questionArrayNumber)
+
+//QUESTION COUNTER
+
+let questionCounter;
+
+if (localStorage.getItem("questionCounter")) {
+  questionCounter = Number(JSON.parse(localStorage.getItem("questionCounter")));
+  console.log("from storage");
+} else {
+  questionCounter = 1;
+  localStorage.setItem("questionCounter", JSON.stringify(questionCounter));
+  console.log("new counter");
+}
 
 
 //ПЕРЕМЕШАТЬ ВАРИАНТЫ ОТВЕТА
+
 function shuffleArray() {
   let array = [0, 1, 2, 3];
   for (let i = array.length - 1; i > 0; i--) {
@@ -20,81 +31,74 @@ function shuffleArray() {
 }
 
 
-let newQuestion = {};
-newQuestion.heading = questions[questionArrayNumber].heading;
-let newOptions = [];
-const shuffledNumbers = shuffleArray();
+//GENERATE HEADING AND QUESTIONS
+function generateContent() {
+  let newQuestion = {};
+  newQuestion.heading = questions[questionCounter - 1].heading;
+  let newOptions = [];
+  const shuffledNumbers = shuffleArray();
 
-shuffledNumbers.forEach(number => {
-  newOptions.push(questions[questionArrayNumber].options[number]);
-});
+  shuffledNumbers.forEach(number => {
+    newOptions.push(questions[questionCounter - 1].options[number]);
+  });
 
-newQuestion.options = newOptions;
+  newQuestion.options = newOptions;
 
-let html = "";
-html += `
+  let html = "";
+  html += `
   <div id="question">
     <h1>${newQuestion.heading}</h1>
     <div class="answers">
   `
-
-newQuestion.options.forEach(option => {
-  html += `
+  newQuestion.options.forEach(option => {
+    html += `
       <h3 data-id="${option.id}" class="${option.bgColor}-bg option"">${option.answer}</h3>
     `
-});
-
-html += `
+  });
+  html += `
     </div>
   </div>
   `
+  section.innerHTML = html;
 
-section.innerHTML = html;
+  questionNumber.textContent = `Вопрос ${questionCounter}/4`;
+}
 
-/*
-
-const shuffledQuestions = displayShuffledQuestions();
-
-
-
-
-
-
-
-
-*/
-
+generateContent()
 
 
 //ПОДСЧИТАТЬ РЕЗУЛЬТАТ
 
-let results = [
-  {
-    name: "yamauba",
-    score: 0
-  }, {
-    name: "iblis",
-    score: 0
-  }, {
-    name: "auisotl",
-    score: 0
-  }, {
-    name: "durga",
-    score: 0
-  }
-];
+let results = [];
+
+if (localStorage.getItem("results")) {
+  results = JSON.parse(localStorage.getItem("results"));
+  console.log("from storage");
+} else {
+  const tempResults = [
+    {
+      name: "yamauba",
+      score: 0
+    }, {
+      name: "iblis",
+      score: 0
+    }, {
+      name: "auisotl",
+      score: 0
+    }, {
+      name: "durga",
+      score: 0
+    }
+  ];
+  localStorage.setItem("results", JSON.stringify(tempResults));
+  results = tempResults;
+  console.log("new results");
+}
 
 let result = "";
 
-resultBtn.addEventListener("click", () => {
-  let finalResult;
-  creatureResults.forEach(creature => {
-    if (creature.id === result.name) {
-      finalResult = creature;
-    }
-  });
-  console.log(finalResult);
-});
+
+//ADD POINT AND CHANGE TO NEW CONTENT
 
 document.addEventListener('click', (element) => {
   if (element.target.matches('.option')) {
@@ -111,36 +115,30 @@ document.addEventListener('click', (element) => {
 
     result = results[0];
   }
+
+  questionCounter++;
+
+  if (questionCounter === 5) {
+    displayResult();
+  } else {
+    localStorage.setItem("questionCounter", JSON.stringify(questionCounter));
+    console.log("new counter");
+    generateContent();
+  }
 });
 
 
-//ПОКАЗАТЬ ВОПРОС
+//ПОКАЗАТЬ РЕЗУЛЬТАТ
 
-//1. add counter (from 0 to 4) that will figure out which question to show + save to local storage
-//2. the counter shows corresponding element from shuffledQuestions
-//3. on click counter++ and checking whether it is larger than the array length/ if not - show again, if it is - show results
-/*
-
-let html = "";
-
-shuffledQuestions.forEach(question => {
-
-  html += `
-    <div id="question">
-      <h1>${question.heading}</h1>
-      <div class="answers">
-    `
-
-  question.options.forEach(option => {
-    html += `
-        <h3 data-id="${option.id}" class="${option.bgColor}-bg option"">${option.answer}</h3>
-      `
+function displayResult() {
+  let finalResult;
+  creatureResults.forEach(creature => {
+    if (creature.id === result.name) {
+      finalResult = creature;
+    }
   });
 
-  html += `
-      </div>
-    </div>
-    `
-})
+  localStorage.setItem("finalResult", JSON.stringify(finalResult));
 
-*/
+  document.location.href = './result.html';
+}
